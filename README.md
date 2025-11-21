@@ -1,6 +1,9 @@
 # Click-Smart
 
-**Click-Smart** is a simple, single-page web application designed to promote digital safety and literacy. Its goal is to provide users with quick, practical tips to avoid online scams, protect their accounts, and make safe choices when using the internet. The site is lightweight, colourful, and fully deployable without any backend or database.
+**Website:** [https://click-smart.netlify.app](https://click-smart.netlify.app)
+
+
+**Click-Smart** - is a simple, interactive web app designed to promote digital safety and literacy. Its goal is to provide users with quick, practical tips to avoid online scams, protect their accounts, and make safe decisions online.
 
 ---
 
@@ -23,16 +26,29 @@ To teach users quick digital safety skills using a visually engaging interface t
 
 ---
 
-## 📂 Deployment
 
-1. Save `index.html` (single file).
-2. Push the file to GitHub repository.
-3. Deploy via:
-   - **GitHub Pages:** Settings → Pages → select `main` branch → root → Save.
-   - **Netlify Drop:** Drag the folder containing `index.html` into [Netlify Drop](https://app.netlify.com/drop).
-4. Open the generated URL to access the live site.
+
+## Features
+
+- **Interactive Quiz**: Test basic digital safety knowledge.  
+- **Safety Tips Cards**: Clear, visual tips for staying safe online.  
+- **Downloadable Guide**: Quick reference for offline use.  
+- **Random Tip Generator**: Instant advice at the click of a button.  
+- **Report Button**: Easily report suspicious links or numbers via email.  
+- **Colourful, modern design**: Gender-neutral, mobile-friendly layout.
 
 ---
+
+## Goal
+
+Teach users essential digital safety skills in under 10 minutes with a fun and engaging interface.
+
+---
+
+## Author
+
+[Nelson Godfrey Mwaura] — Developed for hackathon MVP and digital safety awareness.
+
 
 ## 📧 Reporting
 
