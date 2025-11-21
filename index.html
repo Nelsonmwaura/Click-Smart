@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Click-Smart</title>
+<style>
+  body{
+    font-family:'Segoe UI', Roboto, system-ui;
+    background:#f3f4f6;
+    margin:0;padding:0;
+    transition: background 0.3s, color 0.3s;
+  }
+  /* Navbar */
+  .navbar{
+    background: linear-gradient(90deg,#14b8a6,#8b5cf6);
+    padding:18px 24px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.15);
+  }
+  .brand{
+    font-size:36px;font-weight:800;color:white;text-shadow:0 3px 12px rgba(0,0,0,0.4);letter-spacing:0.5px;
+  }
+  /* Container */
+  .container{max-width:760px;margin:30px auto;padding:0 20px;}
+  /* Cards */
+  .card{
+    background:white;border-radius:18px;padding:24px;margin-bottom:22px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.12);border-left:6px solid #14b8a6;transition:0.3s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 6px 24px rgba(0,0,0,0.18);}
+  h1{margin-top:0;font-size:26px;color:#0f172a;}
+  ol{padding-left:22px;font-size:16px;line-height:1.5;}
+  /* Buttons */
+  button{
+    padding:12px 20px;border:0;border-radius:12px;cursor:pointer;color:white;font-weight:700;
+    margin-right:10px;margin-top:10px;font-size:15px;
+  }
+  .primary{background:#8b5cf6;} .success{background:#14b8a6;} .report{background:#facc15;color:#0f172a;}
+  .primary:hover{background:#6d28d9;} .success:hover{background:#0d9488;} .report:hover{background:#eab308;}
+  /* Quiz */
+  .quiz-row{margin:14px 0;}
+  .result{margin-top:16px;padding:14px;border-radius:12px;font-weight:600;display:none;}
+  .good{background:#dcfce7;color:#166534;} .bad{background:#fee2e2;color:#991b1b;}
+</style>
+</head>
+<body>
+<div class="navbar"><div class="brand">Click-Smart</div></div>
+<div class="container">
+
+  <!-- INFO CARD -->
+  <div class="card">
+    <h1>Quick Digital Safety Guide</h1>
+    <p><strong>Goal:</strong> Stay safe online with fast, practical tips.</p>
+    <ol>
+      <li>Avoid unknown links and messages.</li>
+      <li>Use strong, unique passwords + 2FA.</li>
+      <li>Check website domains and HTTPS.</li>
+      <li>Never share OTP codes.</li>
+      <li>Fact-check before sharing posts or news.</li>
+    </ol>
+  </div>
+
+  <!-- QUIZ CARD -->
+  <div class="card" style="border-left-color:#8b5cf6;">
+    <h1>Quick Quiz</h1>
+    <div id="quiz"></div>
+    <button class="primary" onclick="checkAnswers()">Check Answers</button>
+    <button class="success" onclick="downloadGuide()">Download Guide</button>
+    <button class="report" onclick="reportIssue()">Report Suspicious Link/Number</button>
+    <div id="score" class="result"></div>
+  </div>
+
+</div>
+
+<script>
+  // Tips/quiz data
+  const questions=[
+    {q:"You get a weird link from an unknown number:", a:["Click it","Ignore/verify first","Forward it"], c:1},
+    {q:"Best password safety:", a:["Same password everywhere","Strong unique passwords + 2FA","Password in notes"], c:1},
+    {q:"Site looks like your bank but URL is wrong:", a:["Trust it","Avoid — check official domain","Trust if it loads fast"], c:1},
+    {q:"Someone asks for your OTP:", a:["Give it","Never share — report","Ask why"], c:1},
+    {q:"Before sharing news:", a:["Share immediately","Fact-check first","Comment angrily"], c:1}
+  ];
+  const quizEl=document.getElementById('quiz');
+  questions.forEach((item,idx)=>{
+    const div=document.createElement('div'); div.className='quiz-row';
+    div.innerHTML=`<strong>${idx+1}. ${item.q}</strong>`;
+    item.a.forEach((ans,i)=>{
+      div.innerHTML+=`<div><label><input type="radio" name="q${idx}" value="${i}"> ${ans}</label></div>`;
+    });
+    quizEl.appendChild(div);
+  });
+
+  function checkAnswers(){
+    let correct=0;
+    questions.forEach((item,idx)=>{
+      const selected=document.querySelector(`input[name=q${idx}]:checked`);
+      if(selected && parseInt(selected.value)===item.c) correct++;
+    });
+    const score=document.getElementById('score'); score.style.display='block';
+    if(correct===questions.length){score.className='result good';score.textContent=`Perfect! ${correct}/${questions.length}. You're Click-Smart!`;}
+    else if(correct >= Math.ceil(questions.length*0.6)){score.className='result good';score.textContent=`Good job! ${correct}/${questions.length}.`;}
+    else{score.className='result bad';score.textContent=`You scored ${correct}/${questions.length}. Review the tips.`;}
+  }
+
+  function downloadGuide(){
+    const text=`Click-Smart — Quick Online Safety Guide
+1. Avoid unknown links.
+2. Strong unique passwords + 2FA.
+3. Check correct domains + HTTPS.
+4. Don’t share OTPs.
+5. Fact-check before sharing.
+Stay Click-Smart.`;
+    const blob=new Blob([text],{type:'text/plain'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='click-smart-guide.txt'; a.click();
+  }
+
+  function reportIssue(){
+    window.location.href="mailto:clicksmartreports@gmail.com?subject=Report a Suspicious Link or Number&body=Paste the link or phone number here:";
+  }
+</script>
+</body>
+</html>
